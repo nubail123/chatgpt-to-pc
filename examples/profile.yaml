@@ -1,0 +1,25 @@
+# Example tunnel-client profile for ChatGPT to PC.
+#
+# The recommended way to create the real profile is:
+#   powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1 -TunnelId tunnel_...
+#
+# Or copy this file to %APPDATA%\tunnel-client\chatgpt-pc.yaml, then replace
+# the tunnel id and the path to pc-mcp.exe below.
+config_version: 1
+control_plane:
+  base_url: "https://api.openai.com"
+  tunnel_id: "tunnel_REPLACE_WITH_YOUR_TUNNEL_ID"
+  api_key: "env:CONTROL_PLANE_API_KEY"
+health:
+  listen_addr: "127.0.0.1:8080"
+admin_ui:
+  open_browser: false
+log:
+  level: info
+  format: json
+mcp:
+  commands:
+    - channel: main
+      # Use forward slashes. If the path contains spaces, wrap it in single quotes:
+      #   command: "'C:/Users/First Last/chatgpt-to-pc/target/release/pc-mcp.exe'"
+      command: "C:/path/to/chatgpt-to-pc/target/release/pc-mcp.exe"
